@@ -10,7 +10,7 @@ interface SeoHeadProps {
 }
 
 export const SeoHead: React.FC<SeoHeadProps> = ({
-  title = 'GouveClima | Ar-Condicionado em Brasília e DF',
+  title = 'GouveClima | Ar Condicionado e Soluções em Climatização',
   description = 'GouveClima | Soluções em climatização. Consulte preços de aparelhos de ar-condicionado das principais marcas. Atendimento em Brasília, DF e região Centro-Oeste.',
   product,
   pageType = 'home',
