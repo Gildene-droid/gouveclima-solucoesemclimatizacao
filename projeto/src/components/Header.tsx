@@ -129,7 +129,7 @@ export default function Header({
               Gouve<span className="text-sky-600 font-black">Clima</span>
             </span>
             <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 block mt-0.5">
-              Soluções em Climatização
+              Ar Condicionado e Soluções em Climatização
             </span>
           </div>
         </div>
