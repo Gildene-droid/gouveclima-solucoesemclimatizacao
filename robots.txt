@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gildene-droid.github.io/catalogo-gildene-climatizacao/sitemap.xml
+Sitemap: https://gildene-droid.github.io/gouveclima-solucoesemclimatizacao/sitemap.xml
