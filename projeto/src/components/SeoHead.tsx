@@ -10,28 +10,26 @@ interface SeoHeadProps {
 }
 
 export const SeoHead: React.FC<SeoHeadProps> = ({
-  title = 'GouveClima | Ar Condicionado, Climatização e Soluções Inverter',
-  description = 'Especialista em vendas e soluções de ar condicionado Inverter, Split Hi Wall, Cassete, Piso Teto e VRF. As melhores marcas com preços de fábrica e atendimento via WhatsApp.',
+  title = 'GouveClima | Ar-Condicionado em Brasília e DF',
+  description = 'GouveClima | Soluções em climatização. Consulte preços de aparelhos de ar-condicionado das principais marcas. Atendimento em Brasília, DF e região Centro-Oeste.',
   product,
   pageType = 'home',
   brandName,
 }) => {
   useEffect(() => {
-    // Dynamic document title update
     let dynamicTitle = title;
     if (pageType === 'detail' && product) {
       dynamicTitle = `${product.name} | GouveClima`;
     } else if (pageType === 'brand' && brandName) {
-      dynamicTitle = `Ar Condicionado ${brandName} Inverter - Catálogo e Preços | GouveClima`;
+      dynamicTitle = `Ar-Condicionado ${brandName} | Catálogo GouveClima`;
     } else if (pageType === 'guide') {
-      dynamicTitle = 'Guia Definitivo de Compra de Ar Condicionado 2026 | GouveClima';
+      dynamicTitle = 'Guia de Compra de Ar-Condicionado | GouveClima';
     } else if (pageType === 'calc') {
-      dynamicTitle = 'Calculadora de BTUs Grátis para Ar Condicionado | GouveClima';
+      dynamicTitle = 'Calculadora de BTUs para Ar-Condicionado | GouveClima';
     }
 
     document.title = dynamicTitle;
 
-    // Update meta description
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
       metaDesc = document.createElement('meta');
@@ -41,26 +39,17 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     metaDesc.setAttribute('content', product ? product.description : description);
   }, [title, description, product, pageType, brandName]);
 
-  // Generate Organization & WebSite JSON-LD
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'HVACBusiness',
     'name': 'GouveClima',
-    'alternateName': 'GouveClima Ar Condicionado',
-    'url': 'https://gildene-droid.github.io/catalogo-gildene-climatizacao/',
-    'telephone': '+55-61-99999-9999',
-    'priceRange': '$$$',
+    'alternateName': 'GouveClima | Ar-Condicionado e Soluções em Climatização',
+    'url': 'https://gildene-droid.github.io/gouveclima-solucoesemclimatizacao/',
     'address': {
       '@type': 'PostalAddress',
       'addressLocality': 'Brasília',
       'addressRegion': 'DF',
       'addressCountry': 'BR'
-    },
-    'openingHoursSpecification': {
-      '@type': 'OpeningHoursSpecification',
-      'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      'opens': '08:00',
-      'closes': '18:00'
     },
     'sameAs': [
       'https://wa.me/message/MIJAF4C4WX2EN1'
