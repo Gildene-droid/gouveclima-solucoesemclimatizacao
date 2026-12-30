@@ -3,6 +3,32 @@ import additionalPhotos from './additionalProductPhotos.json';
 
 // Product photos retrieved from Leveros and CentralAr. Match by model line and variant.
 const photos = [
+  {
+    id: 'springer-xtreme-save-12k',
+    brand: 'Springer Carrier',
+    series: 'Xtreme Save',
+    capacityBTU: 12000,
+    cycle: 'Frio',
+    technology: 'Inverter',
+    category: 'Split Hi Wall',
+    image: 'fotos/springer-xtreme-save-12k.jpg',
+    imageURL: 'https://www.dufrio.com.br/media/catalog/product/cache/92caef034e22d69b9ab3e88d77e354be/a/r/ar-condicionado-split-inverter-springer-midea-xtreme-save-connect-12000-btus-frio-42agvcb12m5-220v_9ciqctuq6latievm.jpg',
+    page: 'https://www.dufrio.com.br/ar-condicionado-split-inverterspinger-midea-xtreme-save-connect12000-btus-frio-42agvcb12m5-220v.html',
+    sourceTitle: 'Springer Midea Xtreme Save Connect 12.000 BTUs — foto de referência'
+  },
+  {
+    id: 'carrier-xpower-12k',
+    brand: 'Carrier',
+    series: 'XPower Inverter',
+    capacityBTU: 12000,
+    cycle: 'Frio',
+    technology: 'Inverter',
+    category: 'Split Hi Wall',
+    image: 'fotos/carrier-xpower-12k.jpg',
+    imageURL: 'https://loja.ctmd.eng.br/8567-thickbox/ar-condicionado-carrier-12000-btus-frio-inverter-220v.jpg',
+    page: 'https://loja.ctmd.eng.br/ar-condicionado/2017-ar-condicionado-carrier-12000-btus-frio-inverter-220v.html',
+    sourceTitle: 'Carrier X-Power Inverter 12.000 BTUs — foto de referência'
+  },
   { id: 'gree-cassete-36k', brand: 'Gree', series: 'G-Prime', capacityBTU: 36000,
     cycle: 'Frio', technology: 'Inverter', category: 'Cassete',
     image: 'fotos/gree-cassete-36k.webp',
@@ -205,7 +231,7 @@ export function applyProductPhoto(product: Product): Product {
   const family = candidates.find(p => 'series' in p && p.series &&
     product.name.toLowerCase().includes(p.series.toLowerCase()));
   const photo = exact || family || candidates[0];
-  const image = photo ? `${import.meta.env.BASE_URL}${photo.image}` : '';
+  const image = photo ? (photo.imageURL || `${import.meta.env.BASE_URL}${photo.image}`) : '';
   return {...product, image, gallery: image ? [image] : [],
     imageSourceTitle: photo?.sourceTitle,
     imageSourceUrl: photo?.page,
